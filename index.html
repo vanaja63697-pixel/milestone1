@@ -1,0 +1,181 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>💰 Expense Tracker</h1>
+
+        <div class="header-buttons">
+            <button id="themeToggle">🌙 Dark Mode</button>
+            <button id="exportBtn">Export CSV</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Summary Section -->
+
+        <section class="summary">
+
+            <div class="card income-card">
+                <h3>Total Income</h3>
+                <p id="totalIncome">₹0.00</p>
+            </div>
+
+            <div class="card expense-card">
+                <h3>Total Expenses</h3>
+                <p id="totalExpense">₹0.00</p>
+            </div>
+
+            <div class="card balance-card">
+                <h3>Current Balance</h3>
+                <p id="balance">₹0.00</p>
+            </div>
+
+        </section>
+
+
+        <!-- Add Transaction Section -->
+
+        <section class="form-section">
+
+            <h2>Add New Transaction</h2>
+
+            <form id="transactionForm">
+
+                <div class="form-group">
+
+                    <label for="description">Description</label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Enter description"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="amount">Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="type">Transaction Type</label>
+
+                    <select id="type" required>
+
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="category">Category</label>
+
+                    <select id="category" required>
+
+                        <option value="">Select Category</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Education">Education</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="date">Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+                <p id="errorMessage" role="alert"></p>
+
+                <button type="submit" class="add-btn">
+                    + Add Transaction
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Transaction History -->
+
+        <section class="transaction-section">
+
+            <div class="transaction-heading">
+
+                <h2>Transaction History</h2>
+
+                <select id="filterType" aria-label="Filter transactions">
+
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expenses</option>
+
+                </select>
+
+            </div>
+
+            <div id="transactionList">
+
+                <!-- Transactions appear here -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>Personal Expense Tracker | Created using HTML, CSS & JavaScript</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
